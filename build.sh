@@ -21,8 +21,10 @@ swiftc \
     -framework SwiftUI \
     -framework CoreAudio \
     -framework Carbon \
+    -framework CoreMotion \
+    -framework AVFoundation \
     -o "$APP_BUNDLE/Contents/MacOS/$APP_NAME" \
-    "$SCRIPT_DIR/Sources/main.swift"
+    "$SCRIPT_DIR/Sources/"*.swift
 
 codesign --force --deep --sign - "$APP_BUNDLE"
 

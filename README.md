@@ -1,36 +1,35 @@
 # AirPodsSmartMic
 
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?style=flat-square&logo=apple)
-![Swift](https://img.shields.io/badge/Swift-SwiftUI%20%2B%20CoreAudio-orange?style=flat-square&logo=swift)
+![Swift](https://img.shields.io/badge/Swift-SwiftUI%20%2B%20CoreAudio%20%2B%20CoreMotion-orange?style=flat-square&logo=swift)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-Native macOS menu bar utility that keeps your AirPods audio crystal clear at your desk and automatically switches to the AirPods microphone when you stand up and walk away.
+Native macOS menu bar utility that keeps your AirPods audio crystal clear at your desk, automatically switches to the AirPods microphone when you walk away during calls, controls Noise Cancellation modes, monitors battery health, and adds posture/head-gesture chimes.
 
 ## Why this exists
 
 Classic Bluetooth on macOS cannot stream high-quality stereo audio (A2DP) and use the AirPods microphone at the same time. The moment an app activates the AirPods mic, macOS forces the headset into the low-bandwidth HFP/SCO telephony profile, making music and call audio sound muffled.
 
-Existing menu bar fixers solve this by locking the input to your Mac's built-in microphone, which breaks down the moment you walk away from your desk during a call.
-
-**AirPodsSmartMic** solves both sides:
-- **At your desk:** locks input to your Mac's microphone so your AirPods stay in high-quality A2DP mode.
-- **Walking away:** monitors live Bluetooth signal strength (RSSI) and automatically switches input to your AirPods microphone when you move away, then restores clean audio when you sit back down.
-- **Anytime override:** press `Option + Shift + A` to toggle modes instantly with a floating capsule HUD.
+**AirPodsSmartMic** solves this without breaking mobility:
+- **Call-Aware Distance Switching:** monitors live Bluetooth RSSI and CoreAudio mic activity. If you are just listening to music and walk around, your audio stays in high-quality A2DP. It only switches to the AirPods mic when you walk away **during an active call**, then restores clean audio when you sit back down.
+- **Listening Mode Automation:** switch between Off, Noise Cancellation (ANC), Transparency, and Adaptive right from the popover, or set custom rules for when a call starts and ends.
+- **Battery Health & Low-Battery Alerts:** tracks 24h Left/Right battery history with a live chart and plays a gentle chime + HUD alert before a bud dies mid-call.
+- **Head Motion & AirPods-Style Chimes:** uses `CMHeadphoneMotionManager` for posture alerts (head tilted down too long) and hands-free call gestures (nod to switch mode, shake to mute/unmute mic), paired with synthesized AirPods-style audio chimes.
+- **Anytime Override (`Option + Shift + A`):** instant mode toggle with a floating capsule HUD.
 
 ## Features
 
-- **SwiftUI Control Center Popover:** native translucent menu bar interface with live status, color-coded mode badges, and battery pills for Left, Right, and Case.
-- **Live Bluetooth Signal Meter:** real-time RSSI bar (`dBm`) with a visual threshold marker and hysteresis to prevent rapid flickering.
-- **One-Click Desk Calibration:** sit at your normal working distance, click **Calibrar Mesa**, and the switch threshold sets itself automatically.
-- **Three Operation Modes:** `Automatico` (distance-based), `Mesa` (locked to clean A2DP + Mac mic), and `Andando` (locked to AirPods mic).
-- **Global Shortcut (`Option + Shift + A`):** instant mode switching without Accessibility permissions, paired with a native capsule HUD.
+- **3-Tab SwiftUI Control Center Popover:** `Dashboard`, `Rules`, and `Health` (auto-localized in English and Portuguese).
+- **Live Bluetooth Signal Meter:** real-time RSSI bar (`dBm`) with threshold marker, hysteresis, and one-click **Calibrate Desk** button.
+- **Listening Mode Control:** native CoreAudio HAL (`lstm`) integration for ANC, Transparency, Adaptive, and Off.
+- **Native Sound Engine:** synthesized chimes via `AVAudioEngine` for mode switches, mic mute/unmute, posture reminders, and low battery.
 - **Launch at Login:** optional `LaunchAgent` toggle right inside the popover.
 
 ## Installation
 
 ### Option 1: Download Release
-1. Download `AirPodsSmartMic-v1.0.0.zip` from the [Releases](https://github.com/Lucaslr00/AirPodsSmartMic/releases) page.
+1. Download `AirPodsSmartMic-v2.0.0.zip` from the [Releases](https://github.com/Lucaslr00/AirPodsSmartMic/releases) page.
 2. Extract and move `AirPodsSmartMic.app` to `/Applications/`.
 3. Open the app. If macOS Gatekeeper blocks the ad-hoc signed binary, run:
    ```bash
@@ -50,9 +49,9 @@ open /Applications/AirPodsSmartMic.app
 ## Security & Privacy
 
 - **100% offline:** zero network requests, zero analytics, zero telemetry.
-- **Zero third-party dependencies:** built exclusively with Apple native frameworks (`AppKit`, `SwiftUI`, `CoreAudio`, `Carbon`).
+- **Zero third-party dependencies:** built exclusively with Apple native frameworks (`AppKit`, `SwiftUI`, `CoreAudio`, `CoreMotion`, `AVFoundation`, `Carbon`).
 - **No Accessibility permissions required:** uses Carbon `RegisterEventHotKey` for the global shortcut.
-- **Safe process execution:** reads Bluetooth RSSI and battery metrics via `/usr/sbin/system_profiler SPBluetoothDataType -json` with fixed arguments (no shell invocation).
+- **Local-only storage:** battery history is stored locally in `~/Library/Application Support/AirPodsSmartMic/battery_history.json`.
 
 ## License
 
