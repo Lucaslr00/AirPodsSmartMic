@@ -7,7 +7,6 @@ enum ChimeStyle {
     case mute
     case unmute
     case postureAlert
-    case lowBattery
 }
 
 final class SoundEngine {
@@ -55,29 +54,22 @@ final class SoundEngine {
                 (440.00, 0.125, 0.075, 0.26)
             ]
         case .mute:
-            // AirPods-like double pulse down for mute
+            // Closed, lower descending tones for mic muted
             notes = [
-                (620.0, 0.055, 0.0, 0.24),
-                (460.0, 0.075, 0.065, 0.22)
+                (480.0, 0.065, 0.0, 0.24),
+                (290.0, 0.110, 0.065, 0.24)
             ]
         case .unmute:
-            // AirPods-like double pulse up for unmute
+            // Bright, open ascending tones for mic unmuted
             notes = [
-                (460.0, 0.055, 0.0, 0.22),
-                (660.0, 0.075, 0.065, 0.26)
+                (587.33, 0.060, 0.0, 0.24),
+                (880.00, 0.110, 0.060, 0.26)
             ]
         case .postureAlert:
             // Warm gentle reminder tone
             notes = [
                 (392.0, 0.11, 0.0, 0.22),
                 (493.88, 0.14, 0.12, 0.20)
-            ]
-        case .lowBattery:
-            // Three soft descending pulses
-            notes = [
-                (523.25, 0.07, 0.0, 0.24),
-                (440.00, 0.07, 0.09, 0.22),
-                (349.23, 0.13, 0.18, 0.22)
             ]
         }
 

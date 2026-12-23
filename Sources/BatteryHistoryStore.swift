@@ -4,7 +4,6 @@ final class BatteryHistoryStore {
     private let fileURL: URL
     private(set) var samples: [BatterySample] = []
     private var lastSampleDate: Date = .distantPast
-    private var lastLowAlertDate: Date = .distantPast
 
     init() {
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
@@ -30,15 +29,6 @@ final class BatteryHistoryStore {
         }
         save()
         return true
-    }
-
-    func shouldTriggerLowAlert(left: Int?, right: Int?, threshold: Int) -> Int? {
-        let minLevel = [left, right].compactMap { $0 }.min()
-        guard let level = minLevel, level <= threshold else { return nil }
-        let now = Date()
-        guard now.timeIntervalSince(lastLowAlertDate) >= 900 else { return nil }
-        lastLowAlertDate = now
-        return level
     }
 
     private func load() {

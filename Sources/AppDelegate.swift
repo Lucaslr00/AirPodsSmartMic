@@ -20,11 +20,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         popover = NSPopover()
         popover.behavior = .transient
         popover.animates = true
-        popover.contentViewController = NSHostingController(
+        let hostingController = NSHostingController(
             rootView: PopoverRootView(controller: controller) {
                 NSApplication.shared.terminate(nil)
             }
         )
+        hostingController.sizingOptions = .preferredContentSize
+        popover.contentViewController = hostingController
+        popover.contentSize = NSSize(width: 340, height: 430)
 
         controller.onIconNeedsUpdate = { [weak self] in
             self?.updateStatusIcon()
@@ -39,6 +42,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if popover.isShown {
             popover.performClose(nil)
         } else {
+            if let hosting = popover.contentViewController {
+                let fitting = hosting.view.fittingSize
+                let maxH = (NSScreen.main?.visibleFrame.height ?? 700) - 80
+                popover.contentSize = NSSize(
+                    width: max(340, fitting.width),
+                    height: min(max(320, fitting.height), maxH)
+                )
+            }
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
             NSApp.activate(ignoringOtherApps: true)
         }

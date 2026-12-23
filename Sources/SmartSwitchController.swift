@@ -52,8 +52,6 @@ final class SmartSwitchController: ObservableObject {
         static let callStartRule = "callStartListeningRule"
         static let callEndRule = "callEndListeningRule"
         static let soundsEnabled = "soundsEnabled"
-        static let lowBatteryAlertEnabled = "lowBatteryAlertEnabled"
-        static let lowBatteryThreshold = "lowBatteryThreshold"
         static let postureAlertEnabled = "postureAlertEnabled"
         static let postureDuration = "postureDuration"
         static let headGesturesEnabled = "headGesturesEnabled"
@@ -89,14 +87,6 @@ final class SmartSwitchController: ObservableObject {
 
     @Published var soundsEnabled: Bool {
         didSet { defaults.set(soundsEnabled, forKey: Keys.soundsEnabled) }
-    }
-
-    @Published var lowBatteryAlertEnabled: Bool {
-        didSet { defaults.set(lowBatteryAlertEnabled, forKey: Keys.lowBatteryAlertEnabled) }
-    }
-
-    @Published var lowBatteryThreshold: Int {
-        didSet { defaults.set(lowBatteryThreshold, forKey: Keys.lowBatteryThreshold) }
     }
 
     @Published var postureAlertEnabled: Bool {
@@ -152,8 +142,6 @@ final class SmartSwitchController: ObservableObject {
         self.callStartRule = defaults.string(forKey: Keys.callStartRule).flatMap(CallListeningRule.init) ?? .keep
         self.callEndRule = defaults.string(forKey: Keys.callEndRule).flatMap(CallListeningRule.init) ?? .keep
         self.soundsEnabled = defaults.object(forKey: Keys.soundsEnabled) as? Bool ?? true
-        self.lowBatteryAlertEnabled = defaults.object(forKey: Keys.lowBatteryAlertEnabled) as? Bool ?? true
-        self.lowBatteryThreshold = defaults.object(forKey: Keys.lowBatteryThreshold) as? Int ?? 20
         self.postureAlertEnabled = defaults.object(forKey: Keys.postureAlertEnabled) as? Bool ?? false
         self.postureDurationSeconds = defaults.object(forKey: Keys.postureDuration) as? Int ?? 30
         self.headGesturesEnabled = defaults.object(forKey: Keys.headGesturesEnabled) as? Bool ?? false
@@ -350,22 +338,6 @@ final class SmartSwitchController: ObservableObject {
         if let metrics {
             if batteryStore.recordIfNeeded(left: metrics.leftPercent, right: metrics.rightPercent) {
                 batterySamples = batteryStore.samples
-            }
-            if lowBatteryAlertEnabled,
-               let lowLevel = batteryStore.shouldTriggerLowAlert(
-                   left: metrics.leftPercent,
-                   right: metrics.rightPercent,
-                   threshold: lowBatteryThreshold
-               ) {
-                if soundsEnabled {
-                    soundEngine.play(.lowBattery)
-                }
-                hud.show(
-                    title: L10n.t("Bateria baixa (\(lowLevel)%)", "Low battery (\(lowLevel)%)"),
-                    subtitle: L10n.t("Hora de colocar os AirPods no estojo", "Time to charge your AirPods"),
-                    symbolName: "battery.25",
-                    accentColor: .red
-                )
             }
         }
 

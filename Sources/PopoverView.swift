@@ -48,8 +48,8 @@ struct PopoverRootView: View {
 
             footerBar
         }
-        .padding(14)
-        .frame(width: 356)
+        .padding(12)
+        .frame(width: 340)
         .background(VisualEffectBackground(material: .popover, blendingMode: .behindWindow))
     }
 
@@ -355,14 +355,17 @@ struct PopoverRootView: View {
                         .font(.system(size: 11.5, weight: .medium))
                         .toggleStyle(.switch)
                         .controlSize(.mini)
-                    Button {
-                        controller.previewSound(.deskMode)
-                    } label: {
-                        Image(systemName: "speaker.wave.2.fill")
-                            .font(.system(size: 11))
-                            .foregroundStyle(.secondary)
+                    Spacer()
+                    Button(L10n.t("Mutar", "Mute")) {
+                        controller.previewSound(.mute)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.bordered)
+                    .controlSize(.mini)
+                    Button(L10n.t("Desmutar", "Unmute")) {
+                        controller.previewSound(.unmute)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.mini)
                 }
 
                 Toggle(L10n.t("Iniciar com o macOS", "Launch at login"), isOn: Binding(
@@ -395,11 +398,6 @@ struct PopoverRootView: View {
 
                 BatteryHistoryChart(samples: controller.batterySamples)
                     .frame(height: 68)
-
-                Toggle(L10n.t("Alertar bateria baixa (<\(controller.lowBatteryThreshold)%)", "Low battery alert (<\(controller.lowBatteryThreshold)%)"), isOn: $controller.lowBatteryAlertEnabled)
-                    .font(.system(size: 11.5, weight: .medium))
-                    .toggleStyle(.switch)
-                    .controlSize(.mini)
             }
             .padding(12)
             .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))

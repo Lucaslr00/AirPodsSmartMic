@@ -14,8 +14,8 @@ Classic Bluetooth on macOS cannot stream high-quality stereo audio (A2DP) and us
 **AirPodsSmartMic** solves this without breaking mobility:
 - **Call-Aware Distance Switching:** monitors live Bluetooth RSSI and CoreAudio mic activity. If you are just listening to music and walk around, your audio stays in high-quality A2DP. It only switches to the AirPods mic when you walk away **during an active call**, then restores clean audio when you sit back down.
 - **Listening Mode Automation:** switch between Off, Noise Cancellation (ANC), Transparency, and Adaptive right from the popover, or set custom rules for when a call starts and ends.
-- **Battery Health & Low-Battery Alerts:** tracks 24h Left/Right battery history with a live chart and plays a gentle chime + HUD alert before a bud dies mid-call.
-- **Head Motion & AirPods-Style Chimes:** uses `CMHeadphoneMotionManager` for posture alerts (head tilted down too long) and hands-free call gestures (nod to switch mode, shake to mute/unmute mic), paired with synthesized AirPods-style audio chimes.
+- **Battery Health Chart:** tracks 24h Left/Right battery history with a live chart.
+- **Head Motion & AirPods-Style Chimes:** uses `CMHeadphoneMotionManager` for posture alerts (head tilted down too long) and hands-free call gestures (nod to switch mode, shake to mute/unmute mic), paired with distinct synthesized chimes for muting, unmuting, and mode switching.
 - **Anytime Override (`Option + Shift + A`):** instant mode toggle with a floating capsule HUD.
 
 ## Features
