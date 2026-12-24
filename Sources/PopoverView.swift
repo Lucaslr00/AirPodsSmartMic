@@ -22,7 +22,7 @@ struct PopoverRootView: View {
     private var isWalk: Bool { controller.activeState == .walk && isConnected }
     private var accentColor: Color {
         if !isConnected { return .gray }
-        return isWalk ? .orange : .cyan
+        return isWalk ? .orange : Color(red: 0.04, green: 0.52, blue: 1.0)
     }
 
     var body: some View {
@@ -50,7 +50,7 @@ struct PopoverRootView: View {
         }
         .padding(12)
         .frame(width: 340)
-        .background(VisualEffectBackground(material: .popover, blendingMode: .behindWindow))
+        .background(Color(nsColor: .windowBackgroundColor))
     }
 
     // MARK: - Tab 1: Dashboard
@@ -128,10 +128,10 @@ struct PopoverRootView: View {
             }
         }
         .padding(12)
-        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.8)
+                .strokeBorder(Color.primary.opacity(0.14), lineWidth: 0.8)
         )
     }
 
@@ -167,7 +167,11 @@ struct PopoverRootView: View {
             }
         }
         .padding(8)
-        .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                .strokeBorder(Color.primary.opacity(0.14), lineWidth: 0.8)
+        )
     }
 
     private var signalCard: some View {
@@ -186,7 +190,7 @@ struct PopoverRootView: View {
                 } else {
                     Text(L10n.t("Aguardando...", "Waiting..."))
                         .font(.system(size: 11))
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
                 }
             }
 
@@ -225,10 +229,10 @@ struct PopoverRootView: View {
             }
         }
         .padding(12)
-        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.8)
+                .strokeBorder(Color.primary.opacity(0.14), lineWidth: 0.8)
         )
     }
 
@@ -236,7 +240,7 @@ struct PopoverRootView: View {
         HStack(spacing: 8) {
             ForEach(OperationMode.allCases, id: \.self) { mode in
                 let isSelected = controller.operationMode == mode
-                let cardColor: Color = mode == .walk ? .orange : (mode == .desk ? .cyan : .blue)
+                let cardColor: Color = mode == .walk ? .orange : Color(red: 0.04, green: 0.52, blue: 1.0)
 
                 Button {
                     withAnimation(.spring(response: 0.25, dampingFraction: 0.8)) {
@@ -252,12 +256,12 @@ struct PopoverRootView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
                     .background(
-                        isSelected ? cardColor.opacity(0.22) : Color.primary.opacity(0.05),
+                        isSelected ? cardColor.opacity(0.18) : Color(nsColor: .controlBackgroundColor),
                         in: RoundedRectangle(cornerRadius: 10, style: .continuous)
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .strokeBorder(isSelected ? cardColor.opacity(0.65) : Color.primary.opacity(0.08), lineWidth: 1)
+                            .strokeBorder(isSelected ? cardColor.opacity(0.7) : Color.primary.opacity(0.14), lineWidth: 1)
                     )
                     .foregroundStyle(isSelected ? cardColor : .primary)
                 }
@@ -317,7 +321,11 @@ struct PopoverRootView: View {
                 }
             }
             .padding(12)
-            .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.14), lineWidth: 0.8)
+            )
 
             VStack(spacing: 9) {
                 HStack {
@@ -377,7 +385,11 @@ struct PopoverRootView: View {
                 .controlSize(.mini)
             }
             .padding(12)
-            .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.14), lineWidth: 0.8)
+            )
         }
     }
 
@@ -393,14 +405,18 @@ struct PopoverRootView: View {
                     Spacer()
                     Text("\(controller.batterySamples.count) pts")
                         .font(.system(size: 10.5, design: .monospaced))
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
                 }
 
                 BatteryHistoryChart(samples: controller.batterySamples)
                     .frame(height: 68)
             }
             .padding(12)
-            .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.14), lineWidth: 0.8)
+            )
 
             VStack(alignment: .leading, spacing: 9) {
                 HStack {
@@ -415,7 +431,7 @@ struct PopoverRootView: View {
                     } else {
                         Text(L10n.t("Indisponivel", "Unavailable"))
                             .font(.system(size: 10.5))
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(.secondary)
                     }
                 }
 
@@ -452,10 +468,14 @@ struct PopoverRootView: View {
 
                 Text(L10n.t("Acenar (Sim): alterna modo  |  Balançar (Nao): muta mic", "Nod (Yes): switch mode  |  Shake (No): mute mic"))
                     .font(.system(size: 10))
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.secondary)
             }
             .padding(12)
-            .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.14), lineWidth: 0.8)
+            )
         }
     }
 

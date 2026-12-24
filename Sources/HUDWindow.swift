@@ -33,11 +33,12 @@ struct HUDCapsuleView: View {
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
         .frame(width: 320, height: 60)
-        .background(.ultraThinMaterial, in: Capsule())
+        .background(Color(nsColor: .windowBackgroundColor).opacity(0.96), in: Capsule())
         .overlay(
             Capsule()
-                .strokeBorder(Color.white.opacity(0.18), lineWidth: 0.8)
+                .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1.0)
         )
+        .shadow(color: Color.black.opacity(0.22), radius: 10, y: 4)
     }
 }
 

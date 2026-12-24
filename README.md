@@ -5,7 +5,9 @@
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-Native macOS menu bar utility that keeps your AirPods audio crystal clear at your desk, automatically switches to the AirPods microphone when you walk away during calls, controls Noise Cancellation modes, monitors battery health, and adds posture/head-gesture chimes.
+![AirPodsSmartMic Preview](assets/preview.png)
+
+**Fix muffled AirPods Bluetooth audio on macOS calls (A2DP vs HFP).** A native macOS menu bar app for AirPods 4, AirPods Pro, and AirPods Max that keeps your audio crystal clear at your desk, automatically switches to the AirPods microphone when you walk away during calls, controls Noise Cancellation modes, monitors battery health, and adds posture/head-gesture chimes.
 
 ## Why this exists
 
@@ -29,7 +31,7 @@ Classic Bluetooth on macOS cannot stream high-quality stereo audio (A2DP) and us
 ## Installation
 
 ### Option 1: Download Release
-1. Download `AirPodsSmartMic-v2.0.0.zip` from the [Releases](https://github.com/Lucaslr00/AirPodsSmartMic/releases) page.
+1. Download `AirPodsSmartMic-v2.0.2.zip` from the [Releases](https://github.com/Lucaslr00/AirPodsSmartMic/releases) page.
 2. Extract and move `AirPodsSmartMic.app` to `/Applications/`.
 3. Open the app. If macOS Gatekeeper blocks the ad-hoc signed binary, run:
    ```bash
